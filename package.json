@@ -1,0 +1,61 @@
+{
+  "name": "starfort",
+  "version": "0.1.0",
+  "description": "Declarative policy, capability and historical authority verification",
+  "type": "commonjs",
+  "main": "lib/Starfort.js",
+  "files": [
+    "lib",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "examples",
+    "docs/REPLICATION.md"
+  ],
+  "scripts": {
+    "test": "mocha --reporter dot --forbid-only --forbid-pending test/unit/*.test.js test/integration/*.test.js"
+  },
+  "devDependencies": {
+    "chai": "4.5.0",
+    "mocha": "10.8.2"
+  },
+  "engines": {
+    "node": ">=16",
+    "npm": ">=8"
+  },
+  "license": "MIT",
+  "author": "Basedwon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/basedwon/starfort.git"
+  },
+  "unpkg": "dist/starfort.js",
+  "jsdelivr": "dist/starfort.js",
+  "homepage": "https://github.com/basedwon/starfort#readme",
+  "bugs": {
+    "url": "https://github.com/basedwon/starfort/issues"
+  },
+  "keywords": [
+    "authorization",
+    "access-control",
+    "policy",
+    "permissions",
+    "capabilities",
+    "webcrypto",
+    "isomorphic"
+  ],
+  "exports": {
+    ".": {
+      "browser": {
+        "import": "./dist/starfort.mjs",
+        "require": "./lib/Starfort.js"
+      },
+      "default": "./lib/Starfort.js"
+    },
+    "./browser": "./dist/starfort.mjs",
+    "./package.json": "./package.json",
+    "./lib/*.js": "./lib/*.js",
+    "./lib/*": "./lib/*.js"
+  }
+}

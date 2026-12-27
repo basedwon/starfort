@@ -1,0 +1,17 @@
+{
+  "name": "sdk-browser-build",
+  "version": "0.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build-browser.cjs"
+  },
+  "dependencies": {
+    "rollup": "4.69.3",
+    "@rollup/plugin-commonjs": "28.0.9",
+    "@rollup/plugin-node-resolve": "16.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

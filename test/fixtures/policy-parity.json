@@ -1,0 +1,133 @@
+{
+  "source": {
+    "version": 1,
+    "access": {
+      "rules": [
+        { "action": "*", "role": "steward" }
+      ]
+    },
+    "namespaces": {
+      "app": {
+        "stores": {
+          "Settings": { "type": "kv", "strict": false },
+          "Person": {
+            "type": "repo",
+            "access": {
+              "rules": [
+                {
+                  "action": "update",
+                  "role": "editor",
+                  "fields": ["name", "ownerId"],
+                  "conditions": { "ownerId": "$actor.id" }
+                },
+                { "action": "read", "role": "reader" }
+              ]
+            },
+            "fields": {
+              "name": { "type": "string" },
+              "ownerId": { "type": "string" },
+              "secret": {
+                "type": "string",
+                "access": {
+                  "rules": [
+                    {
+                      "action": "read",
+                      "role": "limited",
+                      "inverted": true
+                    }
+                  ]
+                }
+              },
+              "groups": {
+                "type": "relation",
+                "target": "app.Group",
+                "cardinality": "many-to-many"
+              }
+            }
+          },
+          "Group": {
+            "type": "repo",
+            "fields": { "name": { "type": "string" } }
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "owned update",
+      "actor": { "id": "owner", "roles": ["editor"] },
+      "request": {
+        "action": "update",
+        "subject": "app.Person",
+        "target": "app.Person:p",
+        "fields": ["name"],
+        "before": { "name": "Before", "ownerId": "owner" },
+        "after": { "name": "After", "ownerId": "owner" }
+      },
+      "allowed": true
+    },
+    {
+      "name": "ownership transfer",
+      "actor": { "id": "owner", "roles": ["editor"] },
+      "request": {
+        "action": "update",
+        "subject": "app.Person",
+        "target": "app.Person:p",
+        "fields": ["ownerId"],
+        "before": { "name": "Before", "ownerId": "owner" },
+        "after": { "name": "Before", "ownerId": "other" }
+      },
+      "allowed": false
+    },
+    {
+      "name": "unowned update",
+      "actor": { "id": "other", "roles": ["editor"] },
+      "request": {
+        "action": "update",
+        "subject": "app.Person",
+        "target": "app.Person:p",
+        "fields": ["name"],
+        "before": { "name": "Before", "ownerId": "owner" },
+        "after": { "name": "After", "ownerId": "owner" }
+      },
+      "allowed": false
+    },
+    {
+      "name": "read projection",
+      "actor": { "id": "r", "roles": ["reader", "limited"] },
+      "request": {
+        "action": "read",
+        "subject": "app.Person",
+        "target": "app.Person:p",
+        "fields": ["name"],
+        "before": { "name": "Before", "ownerId": "owner" }
+      },
+      "allowed": true
+    },
+    {
+      "name": "read hidden field",
+      "actor": { "id": "r", "roles": ["reader", "limited"] },
+      "request": {
+        "action": "read",
+        "subject": "app.Person",
+        "target": "app.Person:p",
+        "fields": ["secret"],
+        "before": { "secret": "hidden", "ownerId": "owner" }
+      },
+      "allowed": false
+    },
+    {
+      "name": "read without grant",
+      "actor": { "id": "s", "roles": ["stranger"] },
+      "request": {
+        "action": "read",
+        "subject": "app.Person",
+        "target": "app.Person:p",
+        "fields": ["name"],
+        "before": { "name": "Before", "ownerId": "owner" }
+      },
+      "allowed": false
+    }
+  ]
+}
