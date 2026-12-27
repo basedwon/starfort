@@ -1,6 +1,6 @@
 {
   "name": "starfort",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Declarative policy, capability and historical authority verification",
   "type": "commonjs",
   "main": "lib/Starfort.js",
@@ -11,7 +11,8 @@
     "LICENSE",
     "CHANGELOG.md",
     "examples",
-    "docs/REPLICATION.md"
+    "docs/REPLICATION.md",
+    "docs/API.md"
   ],
   "scripts": {
     "test": "mocha --reporter dot --forbid-only --forbid-pending test/unit/*.test.js test/integration/*.test.js"
